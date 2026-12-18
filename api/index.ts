@@ -1,25 +1,28 @@
+const u = (sub: string, host: string) => `https://${sub ? sub + "." : ""}${host}`;
+
 const ROUTES: Record<string, string> = {
   // Основные провайдеры
-  "/openai": "https://openai.com",
-  "/anthropic": "https://anthropic.com",
-  "/google": "https://googleapis.com",
-  "/groq": "https://groq.com",
-  "/huggingface": "https://huggingface.co",
-  "/deepseek": "https://deepseek.com",
-  "/qwen": "https://aliyuncs.com",
-  "/mistral": "https://mistral.ai",
-  "/zai": "https://z.ai",
+  "/openai": u("api", "openai.com"),
+  "/anthropic": u("api", "anthropic.com"),
+  "/google": u("generativelanguage", "googleapis.com"),
+  "/groq": u("api", "groq.com"),
+  "/huggingface": u("router", "huggingface.co"),
+  "/deepseek": u("api", "deepseek.com"),
+  "/qwen": u("dashscope-intl", "aliyuncs.com"),
+  "/mistral": u("api", "mistral.ai"),
+  "/zai": u("api", "z.ai"),
 
   // Агрегаторы и роутеры из вашего списка
-  "/openrouter": "https://openrouter.ai",
-  "/iteracompute": "https://api.iteracompute.com",
-  "/ofox": "https://api.ofox.ai",
-  "/orcarouter": "https://api.orcarouter.ai",
-  "/sandbase": "https://api.sandbase.ai",
-  "/tokenharbor": "https://tokenharbor.ai",
-  "/unorouter": "https://api.unorouter.com",
-  "/freemodel": "https://freemodel.in",
+  "/openrouter": u("", "openrouter.ai"),
+  "/iteracompute": u("api", "iteracompute.com"),
+  "/ofox": u("api", "ofox.ai"),
+  "/orcarouter": u("api", "orcarouter.ai"),
+  "/sandbase": u("api", "sandbase.ai"),
+  "/tokenharbor": u("", "tokenharbor.ai"),
+  "/unorouter": u("api", "unorouter.com"),
+  "/freemodel": u("", "freemodel.in"),
 };
+
 
 export default {
   async fetch(request: Request): Promise<Response> {
